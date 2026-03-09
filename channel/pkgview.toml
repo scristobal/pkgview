@@ -1,0 +1,18 @@
+[metadata]
+name = "pkgview"
+description = "Browse globally installed packages across all package managers"
+requirements = ["pkgview"]
+
+[source]
+command = "pkgview"
+display = "{split:\t:1}"
+output = "{}"
+
+[preview]
+command = "echo '{}' | awk -F'\t' '{printf \"Version:     %s\\nManager:     %s\\nDescription: %s\\n\", $3, $1, $4}'"
+
+[ui]
+layout = "landscape"
+
+[ui.preview_panel]
+size = 40
